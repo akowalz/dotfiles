@@ -388,6 +388,9 @@ export EDITOR=nvim
 # Commands from gems installed with Homebrew's Ruby (e.g. trmnlp). The directory
 # is named after Ruby's version (gems/4.0.0/bin), so take the newest one.
 path=($HOMEBREW_PREFIX/lib/ruby/gems/*/bin(Nn[-1]) $path)
+# psql and the other Postgres client tools from Homebrew's libpq, which is keg-only (not linked
+# into Homebrew's bin). (N) skips it on machines without libpq.
+path=($HOMEBREW_PREFIX/opt/libpq/bin(N) $path)
 # ~/.local/bin holds Claude Code's native install
 path=(/usr/local/bin $HOME/bin $HOME/.local/bin $path)
 
