@@ -24,7 +24,8 @@ block() { printf '%s' "${e}[${1}m${2}${reset}"; }
 
 # Left -------------------------------------------------------------------------
 # the directory's full path, with ~ for the home directory.
-# Icons are Nerd Font symbols, which Ghostty has built in, written as escape codes.
+# Icons are Nerd Font symbols, which Ghostty has built in. They're written as the characters
+# themselves, not $'\u…' escapes, which macOS's bash 3.2 can't decode.
 dir=${cwd%/}
 case "$dir" in
   "$HOME") dir="~" ;;
@@ -41,7 +42,7 @@ if git -C "$cwd" rev-parse --git-dir >/dev/null 2>&1; then
   elif [ -f "$gitdir/REVERT_HEAD" ]; then branch+=" (revert)"
   elif [ -f "$gitdir/BISECT_LOG" ]; then branch+=" (bisect)"
   fi
-  left+=" $(block 36 $'\ue725'" $branch")" # git branch
+  left+=" $(block 36 " $branch")" # git branch
 
   # git-mess prints tokens such as "●2 ✚3 −1 ✖1 ?4 ↑1↓2"; color each by its symbol
   for tok in $(cd "$cwd" && git-mess 2>/dev/null); do
