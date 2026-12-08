@@ -163,7 +163,12 @@ alias cpwd='print -rn -- $PWD | pbcopy'    # copy the current directory's path
 alias j='python -m json.tool'
 
 alias md='glow -p -w 85' # read a markdown file rendered, in a pager
-alias cmd='cmux markdown' # open a markdown file rendered in a cmux panel, live-reloading
+# cmd: open a markdown file rendered in a cmux panel, live-reloading. Outside cmux, which only
+# takes commands from its own terminals, it's md. ("function cmd", like t below, so an older
+# shell's cmd alias can't expand in its name.)
+function cmd {
+  if [[ -n $CMUX_WORKSPACE_ID ]]; then cmux markdown "$@"; else glow -p -w 85 "$@"; fi
+}
 
 alias weather='curl wttr.in/chicago'
 
