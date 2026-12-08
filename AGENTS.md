@@ -12,7 +12,11 @@ file, which turns a symlink back into a plain file. Its status line script is tr
 `bin/claude-statusline`, which that settings file runs as `~/bin/claude-statusline`. cmux's settings 
 live in `cmux.json`, linked to `~/.config/cmux/cmux.json` (`symlink` takes an optional destination). 
 `ghostty.conf` is linked to `~/.config/ghostty/config`; cmux reads it for terminal behavior. 
-`diffnav.yml` is linked to `~/.config/diffnav/config.yml`. `vscode/gdc/` is a small VS Code 
+`diffnav.yml` is linked to `~/.config/diffnav/config.yml`. `t3-keybindings.json` is linked to 
+`~/.t3/userdata/keybindings.json`, T3 Code's keybindings. A command listed there replaces all of 
+its default keys, so every key for it goes in the file; it's plain JSON (no comments), since T3 
+rewrites it through the link to add new defaults after an update. T3 only notices edits made at 
+the link's path, so after editing the repo file, re-create the link (`ln -sfn`) or restart T3 Code. `vscode/gdc/` is a small VS Code 
 extension for `gdc` (zshrc). VS Code ignores extensions it didn't install itself, so `setup.sh` 
 installs it with `vscode/gdc/install` rather than linking it; re-run that after changing the 
 extension. `nvim.vim` is linked to 
@@ -55,7 +59,7 @@ what each one does.
 
 ## Command center
 
-`command-center.html` is the user's cheat sheet for this setup: cmux shortcuts, shell keys,
+`command-center.html` is the user's cheat sheet for this setup: cmux and T3 Code shortcuts, shell keys,
 aliases and scripts, git aliases, Claude Code flags, and the review workflow (`gd*` and the
 diffview and diffnav keys). It isn't linked anywhere; it's opened in a browser.
 

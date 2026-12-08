@@ -16,6 +16,7 @@
     --shell: #61afef;
     --git: #e5a05b;
     --review: #98c379;
+    --t3: #56b6c2;
     --key-top: #2b3242;
     --key-bottom: #1c2130;
     --key-edge: #3a4357;
@@ -51,6 +52,7 @@
   .status .s-shell::before { color: var(--shell); }
   .status .s-git::before { color: var(--git); }
   .status .s-review::before { color: var(--review); }
+  .status .s-t3::before { color: var(--t3); }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 18px; align-items: start; }
   .panel {
@@ -64,7 +66,9 @@
   .panel.shell { --accent: var(--shell); }
   .panel.git { --accent: var(--git); }
   .panel.review { --accent: var(--review); }
+  .panel.t3 { --accent: var(--t3); }
   .panel.wide { grid-column: 1 / -1; }
+  .stack { display: grid; gap: 18px; align-content: start; }
 
   h2 { margin: 0 0 4px; font: 700 13px var(--mono); letter-spacing: 0.18em; color: var(--accent); text-transform: uppercase; }
   .sub { margin: 0 0 12px; color: var(--muted); font-size: 12.5px; }
@@ -150,11 +154,13 @@
     <span class="s-shell">shell</span>
     <span class="s-git">git</span>
     <span class="s-review">review</span>
+    <span class="s-t3">t3</span>
   </div>
 </header>
 
 <div class="grid">
 
+  <div class="stack">
   <!-- CMUX -->
   <section class="panel cmux">
     <h2>cmux</h2>
@@ -180,6 +186,19 @@
     <div class="row"><div class="keys"><kbd class="mod">⌘</kbd><kbd>T</kbd></div><div class="desc">New tab in this pane</div></div>
     <div class="row"><div class="keys"><kbd class="mod">⌃</kbd><kbd>L</kbd></div><div class="desc">Clear the screen</div></div>
   </section>
+
+  <!-- T3 CODE -->
+  <section class="panel t3">
+    <h2>T3 Code</h2>
+    <p class="sub">Remapped to match cmux, in <code>t3-keybindings.json</code>.</p>
+    <div class="row"><div class="keys"><kbd class="mod">⌘</kbd><kbd class="mod">⇧</kbd><kbd>N</kbd></div><div class="desc">New thread in this project</div></div>
+    <div class="row"><div class="keys"><kbd class="mod">⌘</kbd><kbd>N</kbd></div><div class="desc">New thread, pick the project</div></div>
+    <div class="row"><div class="keys"><kbd class="mod">⌘</kbd><kbd>J</kbd><span class="or">/</span><kbd class="mod">⌘</kbd><kbd>K</kbd></div><div class="desc">Next / previous thread</div></div>
+    <div class="row"><div class="keys"><kbd class="mod">⌘</kbd><kbd>P</kbd></div><div class="desc">Command palette</div></div>
+    <div class="row"><div class="keys"><kbd class="mod">⌃</kbd><kbd>`</kbd></div><div class="desc">Show / hide the terminal</div></div>
+    <div class="row"><div class="keys"><kbd class="mod">⌘</kbd><kbd class="mod">⌥</kbd><kbd>P</kbd></div><div class="desc">Pin the thread</div></div>
+  </section>
+  </div>
 
   <!-- SHELL -->
   <section class="panel shell">
@@ -282,7 +301,7 @@
 
 </div>
 
-<footer>Keys are lowercase unless ⇧ is shown · ⌘ cmd · ⌃ ctrl · ⇧ shift</footer>
+<footer>Keys are lowercase unless ⇧ is shown · ⌘ cmd · ⌃ ctrl · ⌥ option · ⇧ shift</footer>
 </div>
 </body>
 </html>

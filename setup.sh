@@ -75,6 +75,10 @@ symlink ghostty.conf ~/.config/ghostty/config
 mkdir -p ~/.config/diffnav
 symlink diffnav.yml ~/.config/diffnav/config.yml
 
+# T3 Code writes through the link (it adds new default bindings after an update)
+mkdir -p ~/.t3/userdata
+symlink t3-keybindings.json ~/.t3/userdata/keybindings.json
+
 # Neovim, the editor, reads vim's setup (vim/ and vimrc) through this
 mkdir -p ~/.config/nvim
 symlink nvim.vim ~/.config/nvim/init.vim
