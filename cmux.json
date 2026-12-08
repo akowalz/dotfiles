@@ -80,6 +80,9 @@
       "closeWorkspace": ["ctrl+a", "shift+k"],
       "goToWorkspace": ["ctrl+a", "shift+l"],
 
+      // was on cmd+shift+p; cmd+p was goToWorkspace's default. Same key in t3-keybindings.json
+      "commandPalette": "cmd+p",
+
       "toggleTerminalCopyMode": ["ctrl+a", "["],
       "reloadConfiguration": ["ctrl+a", "r"]
     }
